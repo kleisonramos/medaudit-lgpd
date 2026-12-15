@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio | Desenvolvedor Full-Stack • Especialista Saúde & LGPD (Ex-DPO)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- CABEÇALHO / NAVEGAÇÃO -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">kleison<span>ramos</span></a>
+      <nav class="nav-links">
+        <a href="#sobre">Trajetória</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#projetos">Projeto Destaque</a>
+        <a href="#stack">Tecnologias</a>
+        <a href="#contato" class="btn btn-sm btn-primary">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION (POSICIONAMENTO EXECUTIVO) -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="eyebrow">20 Anos de Saúde Suplementar + Engenharia de Software</span>
+        <h1>Desenvolvedor Full-Stack focado em <span>Sistemas Seguros, Auditáveis e Orientados a Negócio</span>.</h1>
+        <p class="hero-lead">
+          Uno duas décadas de experiência real na operação da Unimed (Auditoria, Faturamento, TI e atuação como DPO em LGPD) ao desenvolvimento web moderno para construir aplicações que evitam vazamentos de dados, glosas e multas regulatórias.
+        </p>
+        <div class="hero-cta">
+          <a href="#projetos" class="btn btn-primary">Ver Case MedAudit LGPD</a>
+          <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="card-badge">Perfil Híbrido de Alto Impacto</div>
+        <ul class="metric-list">
+          <li>
+            <strong>20+ Anos</strong>
+            <span>Vivência prática em Saúde Suplementar (Unimed)</span>
+          </li>
+          <li>
+            <strong>Ex-DPO (LGPD)</strong>
+            <span>Privacy by Design, RBAC e Trilha Forense na raiz do código</span>
+          </li>
+          <li>
+            <strong>Visão 360º</strong>
+            <span>Ponte direta entre regras de negócio complexas e APIs limpas</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILARES DE DIFERENCIAÇÃO -->
+  <section id="diferenciais" class="section bg-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Por que me contratar?</span>
+        <h2>O que me diferencia de um desenvolvedor convencional</h2>
+        <p>Código limpo é obrigação. Meu diferencial é entender profundamente o problema operacional antes de escrever a primeira linha.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <div class="pillar-icon">🛡️</div>
+          <h3>Segurança & LGPD na Raiz</h3>
+          <p>Como ex-Encarregado de Dados (DPO), projeto APIs com mascaramento server-side (Zero-Trust), minimização de dados sensíveis (Art. 11) e logs imutáveis.</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon">⚖️</div>
+          <h3>Domínio Regulatório & Regras</h3>
+          <p>Experiência sólida em auditoria médica, faturamento, padrão TISS/TUSS e prazos da ANS. Traduzo legislações e regras rígidas em fluxos automatizados sem brechas.</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon">⚙️</div>
+          <h3>Visão Operacional End-to-End</h3>
+          <p>Passagem por atendimento, suporte, TI e administrativo. Desenvolvo interfaces intuitivas que reduzem retrabalho na ponta e dão rastreabilidade à gestão.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETO CARRO-CHEFE -->
+  <section id="projetos" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Case Principal • Full-Stack & AppSec</span>
+        <h2>MedAudit LGPD — Regulação Assistencial & Governança</h2>
+        <p>Solução desenvolvida para eliminar dois grandes gargalos do setor de saúde: perdas financeiras por glosas e exposição jurídica perante a ANPD.</p>
+      </div>
+
+      <div class="featured-project">
+        <div class="project-media">
+          <!-- ESPAÇO PARA O VÍDEO DEMONSTRATIVO (GRAVADO COM IA) -->
+          <div class="video-placeholder">
+            <div class="play-badge">▶ Demonstração em Vídeo (2 min)</div>
+            <h3>Arquitetura Zero-Trust & Hash Chain SHA-256 na Prática</h3>
+            <p>Assista ao fluxo completo: mascaramento na API Node.js, quebra de sigilo auditada, glosas TISS Tabela 38 e detecção de adulteração no banco de dados.</p>
+            <!-- Quando subir seu vídeo no YouTube/Loom, troque este bloco por um <iframe> -->
+            <span class="video-hint">Insira aqui o embed do seu vídeo do YouTube/Loom</span>
+          </div>
+        </div>
+
+        <div class="project-details">
+          <div class="tech-pills">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript ES6+</span>
+            <span>Node.js</span>
+            <span>Express</span>
+            <span>SQLite</span>
+            <span>Crypto SHA-256</span>
+          </div>
+
+          <h3>O Problema Resolvido</h3>
+          <p>
+            Em sistemas legados, operadores visualizam CPFs e diagnósticos (CID-10) sem restrição, e logs comuns podem ser alterados no banco. Além disso, falhas nos prazos da RN 259 (ANS) geram multas e glosas evitáveis.
+          </p>
+
+          <h3>Destaques de Engenharia Implementados</h3>
+          <ul class="check-list">
+            <li><strong>Mascaramento Server-Side:</strong> O JSON trafega ofuscado na API (`***.456.789-**`), impedindo vazamento via DevTools/Network.</li>
+            <li><strong>Segregação de Funções (RBAC):</strong> Bloqueio HTTP `403` automático com registro de tentativa de acesso indevido.</li>
+            <li><strong>Integridade Forense (SHA-256):</strong> Encadeamento criptográfico estilo *Ledger* que alerta o DPO caso um registro seja adulterado no banco.</li>
+            <li><strong>Regras Reais ANS/TISS:</strong> Catálogo TUSS, semáforo de SLA (RN 259/566) e glosas padronizadas (Tabela 38).</li>
+          </ul>
+
+          <div class="project-links">
+            <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-primary">Ver Código no GitHub</a>
+            <a href="http://localhost:3000" target="_blank" rel="noopener" class="btn btn-outline">Testar Aplicação Local</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINHA TRAJETÓRIA -->
+  <section id="sobre" class="section bg-light">
+    <div class="container timeline-wrapper">
+      <div class="section-header">
+        <span class="section-tag">Experiência & Transição</span>
+        <h2>20 Anos Construindo Base Sólida para Tecnologia</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">Atual • Transição Estratégica para Tech</span>
+            <h3>Desenvolvedor Web Full-Stack (HTML, CSS, JavaScript & Node.js)</h3>
+            <p>Foco no desenvolvimento de aplicações web seguras, APIs RESTful, modelagem de bancos de dados relacionais e aplicação prática de Privacy by Design.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">Governança & Privacidade • Unimed</span>
+            <h3>Encarregado pelo Tratamento de Dados Pessoais (DPO — LGPD)</h3>
+            <p>Liderança na adequação à Lei 13.709/2018, mapeamento de dados sensíveis de saúde, gestão de riscos, resposta a incidentes e interface regulatória com a ANPD.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">Operação, Regulação & Tecnologia • Unimed (20 Anos)</span>
+            <h3>Auditoria Médica, Faturamento TISS, TI, Suporte e Atendimento</h3>
+            <p>Visão completa do ciclo assistencial e financeiro: análise de contas médicas, redução de glosas, suporte técnico a sistemas corporativos e melhoria contínua de processos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK TÉCNICA -->
+  <section id="stack" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Ferramentas & Competências</span>
+        <h2>Stack Tecnológica & Governança</h2>
+      </div>
+
+      <div class="stack-grid">
+        <div class="stack-box">
+          <h4>Front-End</h4>
+          <p>HTML5 Semântico, CSS3 (Grid, Flexbox, Responsive Design), JavaScript ES6+ Modular, Consumo de APIs (Fetch).</p>
+        </div>
+        <div class="stack-box">
+          <h4>Back-End & Banco de Dados</h4>
+          <p>Node.js, Express, APIs RESTful, SQLite, Modelagem Relacional, Autenticação/RBAC, Criptografia (SHA-256).</p>
+        </div>
+        <div class="stack-box">
+          <h4>Segurança & Negócios</h4>
+          <p>LGPD (Privacy by Design), Auditoria de Logs, Padrão TISS/TUSS, Regulação ANS, Git & GitHub.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ / CONTATO -->
+  <footer id="contato" class="footer">
+    <div class="container footer-inner">
+      <div>
+        <h2>Vamos conversar sobre como posso agregar ao seu time?</h2>
+        <p>Disponível para oportunidades como Desenvolvedor Full-Stack Júnior/Trainee, Analista de Sistemas ou Engenharia voltada a HealthTech, FinTech e Governança de Dados.</p>
+      </div>
+      <div class="footer-actions">

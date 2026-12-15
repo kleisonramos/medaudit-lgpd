@@ -1,0 +1,13 @@
+# Dependências Node.js
+node_modules/
+npm-debug.log*
+
+# Banco de dados local (criado automaticamente pelo seed.js)
+*.db
+*.db-journal
+*.sqlite
+
+# Variáveis de ambiente e sistema operacional
+.env
+.DS_Store
+Thumbs.db

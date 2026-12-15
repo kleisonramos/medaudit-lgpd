@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAudit LGPD | Regulação Assistencial & Governança de Dados</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🛡️</div>
+        <div>
+          <h1>MedAudit <span class="badge-lgpd">LGPD</span></h1>
+          <p class="subtitle">Regulação TISS/ANS & Trilha Forense SHA-256</p>
+        </div>
+      </div>
+
+      <div class="governance-controls">
+        <div id="chain-status-badge" class="status-pill status-ok">
+          <span class="dot"></span> Cadeia SHA-256 Íntegra
+        </div>
+
+        <div class="role-switcher">
+          <label for="role-select">Sessão RBAC:</label>
+          <select id="role-select">
+            <option value="AUDITOR">Auditor Médico (auditor@operadora.com.br)</option>
+            <option value="ATENDENTE">Atendente / Recepção (atendente@operadora.com.br)</option>
+            <option value="DPO">DPO / Encarregado LGPD (dpo@operadora.com.br)</option>
+          </select>
+        </div>
+
+        <button id="btn-reset-demo" class="btn btn-outline-light btn-sm">↻ Reset Demo</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="subnav">
+    <div class="container subnav-inner">
+      <button class="tab-btn active" data-tab="tab-regulacao">📋 Fila de Regulação (ANS / TISS)</button>
+      <button class="tab-btn" data-tab="tab-nova-guia">➕ Nova Solicitação de Guia</button>
+      <button class="tab-btn" data-tab="tab-dpo">🔐 Console Forense (DPO / ANPD)</button>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <div id="privacy-banner" class="privacy-banner">
+      <strong>🔒 Zero-Trust Privacy Ativo:</strong> Os dados sensíveis (CPF, Carteira e CID-10) chegam mascarados diretamente da API Node.js. A visualização exige quebra de sigilo auditada.
+    </div>
+
+    <section id="tab-regulacao" class="tab-panel active">
+      <div class="kpi-grid">
+        <div class="kpi-card"><span class="kpi-label">Total na Fila TISS</span><strong id="kpi-total" class="kpi-value">0</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Pendentes de Auditoria</span><strong id="kpi-pendentes" class="kpi-value text-amber">0</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Urgências / Risco SLA (RN 259)</span><strong id="kpi-risco-sla" class="kpi-value text-red">0</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Guias Glosadas (TISS Tab. 38)</span><strong id="kpi-glosadas" class="kpi-value text-slate">0</strong></div>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="search-input" class="input-control" placeholder="Buscar por protocolo ANS, beneficiário ou código TUSS..." />
+        <select id="status-filter" class="input-control">
+          <option value="TODOS">Todos os Status</option>
+          <option value="PENDENTE">Pendentes</option>
+          <option value="AUTORIZADA">Autorizadas</option>
+          <option value="GLOSADA">Glosadas</option>
+        </select>
+      </div>
+
+      <div class="card table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Protocolo ANS</th>
+              <th>Beneficiário</th>
+              <th>CPF (LGPD)</th>
+              <th>Procedimento (TUSS)</th>
+              <th>CID-10</th>
+              <th>Prazo ANS (RN 259)</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="guias-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="tab-nova-guia" class="tab-panel">
+      <div class="card form-card">
+        <div class="card-header">
+          <h2>Cadastro de Solicitação Assistencial (Padrão TISS)</h2>
+          <p>Acesso exclusivo para perfil <strong>ATENDENTE</strong> (Segregação de Funções).</p>
+        </div>
+
+        <form id="form-nova-guia" class="form-grid">
+          <div class="form-group">
+            <label for="beneficiario_nome">Nome Completo do Beneficiário *</label>
+            <input type="text" id="beneficiario_nome" class="input-control" required placeholder="Ex: Ana Beatriz Nogueira" />
+          </div>
+          <div class="form-group">
+            <label for="beneficiario_cpf">CPF do Beneficiário *</label>
+            <input type="text" id="beneficiario_cpf" class="input-control" required maxlength="14" placeholder="000.000.000-00" />
+          </div>
+          <div class="form-group">
+            <label for="numero_carteira">Número da Carteirinha *</label>
+            <input type="text" id="numero_carteira" class="input-control" required placeholder="0045.1234.5678-00" />
+          </div>
+          <div class="form-group">
+            <label for="codigo_tuss">Procedimento (Tabela TUSS) *</label>
+            <select id="codigo_tuss" class="input-control" required>
+             <option value="10101012" data-desc="Consulta em Consultório / Eletiva" data-sla="168">10101012 - Consulta em Consultório / Eletiva (SLA: 7d)</option>
+  <option value="10101039" data-desc="Consulta em Pronto-Socorro / Urgência" data-sla="0">10101039 - Consulta em Pronto-Socorro / Urgência (Imediato)</option>
+<option value="20104090" data-desc="Sessão de Fisioterapia Motora" data-sla="168">20104090 - Sessão de Fisioterapia Motora (SLA: 7d)</option>
+<option value="30306027" data-desc="Facectomia com lente intra-ocular com facoemulsificação" data-sla="240">30306027 - Facectomia com lente intra-ocular com facoemulsificação (SLA: 10d)</option>
+<option value="31009050" data-desc="Colecistectomia Videolaparoscópica" data-sla="504">31009050 - Colecistectomia Videolaparoscópica (SLA: 21d)</option>
+<option value="40901114" data-desc="Ultrassonografia de Abdome Total" data-sla="168">40901114 - Ultrassonografia de Abdome Total (SLA: 7d)</option>
+<option value="41001010" data-desc="Tomografia Computadorizada de Crânio (PAC)" data-sla="504">41001010 - Tomografia Computadorizada de Crânio (SLA: 21d)</option>
+      </select>
+          </div>
+          <div class="form-group">
+            <label for="cid10">Código CID-10 (Dado Sensível) *</label>
+            <input type="text" id="cid10" class="input-control" required maxlength="6" placeholder="Ex: K80.2" />
+          </div>
+          <div class="form-group">
+            <label for="carater_atendimento">Caráter do Atendimento *</label>
+            <select id="carater_atendimento" class="input-control" required>
+              <option value="ELETIVA">Eletiva</option>
+              <option value="URGENCIA">Urgência / Emergência (SLA Imediato)</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label for="base_legal_lgpd">Hipótese Legal de Tratamento (LGPD Art. 11) *</label>
+            <select id="base_legal_lgpd" class="input-control" required>
+              <option value="Art. 11, II, 'f' - Tutela da Saúde">Art. 11, II, 'f' — Tutela da Saúde (Procedimento Assistencial)</option>
+              <option value="Art. 11, II, 'a' - Obrigação Regulatória ANS">Art. 11, II, 'a' — Cumprimento de Obrigação Legal/Regulatória (ANS)</option>
+            </select>
+          </div>
+          <div class="form-actions full-width">
+            <button type="submit" class="btn btn-primary">Registrar Guia e Gravar Hash SHA-256</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-dpo" class="tab-panel">
+      <div class="dpo-header card">
+        <div>
+          <h2>Trilha de Auditoria Imutável & Integridade Forense (ANPD)</h2>
+          <p>Registro cronológico encadeado via <strong>SHA-256 Hash Chain</strong>.</p>
+        </div>
+        <div class="dpo-actions">
+          <button id="btn-verificar-hash" class="btn btn-primary">🔍 Verificar Integridade SHA-256</button>
+          <button id="btn-simular-ataque" class="btn btn-danger-outline">⚠️ Simular Adulteração no Banco</button>
+          <button id="btn-exportar-csv" class="btn btn-secondary">📥 Exportar Relatório CSV</button>
+        </div>
+      </div>
+
+      <div id="forensic-alert" class="forensic-alert hidden"></div>
+
+      <div class="card table-wrapper">
+        <table class="data-table logs-table">
+          <thead>
+            <tr>
+              <th>#ID</th>
+              <th>Timestamp (UTC)</th>
+              <th>Usuário / Perfil</th>
+              <th>Evento Auditado</th>
+              <th>Alvo</th>
+              <th>Detalhes da Operação</th>
+              <th>Assinatura SHA-256</th>
+            </tr>
+          </thead>
+          <tbody id="logs-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-auditoria" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Parecer de Auditoria Médica & Faturamento</h3>
+        <button id="btn-fechar-modal" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="audit-summary">
+          <p><strong>Protocolo ANS:</strong> <span id="modal-protocolo"></span></p>
+          <p><strong>Beneficiário:</strong> <span id="modal-beneficiario"></span></p>
+          <p><strong>Procedimento TUSS:</strong> <span id="modal-procedimento"></span></p>
+          <p><strong>Base Legal LGPD:</strong> <span id="modal-base-legal"></span></p>
+        </div>
+
+        <div class="sensitive-box">
+          <div class="sensitive-header">
+            <span>🔐 Dados Pessoais Sensíveis (Art. 11 LGPD)</span>
+            <button type="button" id="btn-revelar-dados" class="btn btn-sm btn-warning">👁️ Quebrar Sigilo e Revelar (Auditado)</button>
+          </div>
+          <div class="sensitive-fields">
+            <div><strong>CPF:</strong> <span id="modal-cpf" class="masked-tag"></span></div>
+            <div><strong>Carteira:</strong> <span id="modal-carteira" class="masked-tag"></span></div>
+            <div><strong>CID-10:</strong> <span id="modal-cid" class="masked-tag"></span></div>
+          </div>
+        </div>
+
+        <form id="form-auditoria">
+          <input type="hidden" id="modal-guia-id" />
+          <div class="form-group">
+            <label>Decisão Regulatória *</label>
+            <div class="radio-group">
+              <label class="radio-card"><input type="radio" name="decisao" value="AUTORIZADA" checked /><span>✅ Autorizar Procedimento</span></label>
+              <label class="radio-card"><input type="radio" name="decisao" value="GLOSADA" /><span>❌ Glosar Guia (TISS)</span></label>
+            </div>
+          </div>
+
+          <div id="grupo-glosa" class="form-group hidden">
+            <label for="codigo_glosa_tiss">Código Padronizado de Glosa (Tabela 38 ANS) *</label>
+            <select id="codigo_glosa_tiss" class="input-control">
+              <option value="">Selecione o motivo oficial...</option>
+              <option value="1001">1001 — Beneficiário com período de carência / CPT não cumprido</option>
+              <option value="1403">1403 — Procedimento solicitado incompatível com o CID-10 informado</option>
+              <option value="1801">1801 — Ausência de relatório médico / exames prévios comprobatórios</option>
+              <option value="2205">2205 — Solicitação em duplicidade dentro do período regulamentar</option>
+              <option value="2509">2509 — Procedimento fora do Rol da ANS sem comprovação de eficácia científica</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="parecer_auditor">Parecer Técnico / Justificativa Clínica *</label>
+            <textarea id="parecer_auditor" class="input-control" rows="3" required placeholder="Descreva a fundamentação técnica..."></textarea>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" id="btn-cancelar-modal" class="btn btn-secondary">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Assinar Parecer e Registrar Log</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

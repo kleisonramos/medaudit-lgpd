@@ -1,0 +1,23 @@
+🛡️ MedAudit LGPD — Plataforma de Regulação Assistencial, Auditoria TISS e Governança de Dados em Saúde
+
+Arquitetura Zero-Trust aplicada à Saúde Suplementar: mitigando glosas financeiras, garantindo conformidade regulatória (ANS) e blindando dados pessoais sensíveis contra vazamentos e sanções da ANPD (LGPD).
+
+🎯 O Problema Real e a Brecha de Mercado
+
+Na operação real das operadoras de planos de saúde e prestadores, existem dois grandes ralos financeiros e jurídicos que raramente conversam nos softwares legados:
+1. Ralo Financeiro e Regulatório (ANS / TISS): Falhas na auditoria concorrente e prévia, perda de prazos de garantia de atendimento (RN 259 / RN 566 da ANS) e inconsistências entre códigos TUSS e justificativas clínicas (CID-10) geram índices elevados de glosas evitáveis, retrabalho no faturamento e multas administrativas da ANS.
+2. Risco Jurídico e Exposição de Dados Sensíveis (LGPD / ANPD): Dados de saúde são classificados como Dados Pessoais Sensíveis (Art. 5º, II da Lei 13.709/2018). Nos sistemas tradicionais, atendentes, faturistas e auditores possuem visualização irrestrita de prontuários, CPFs e diagnósticos. Além disso, os logs de auditoria são armazenados em tabelas comuns, passíveis de alteração ou exclusão por administradores de banco de dados — violando os princípios de Segurança, Prevenção e Responsabilização (Art. 6º) e expondo a instituição a sanções da ANPD (multas de até 2% do faturamento, limitadas a R$ 50 milhões por infração, e bloqueio de banco de dados).
+A Inovação do MedAudit LGPD:
+Unificar a regulação assistencial TISS/TUSS com engenharia de Privacy by Design nativa. Aqui, a privacidade não é uma "camada visual" no navegador: o dado sensível é ofuscado na origem (API), liberado apenas sob necessidade estrita (Need-to-Know) e rastreado por uma cadeia criptográfica imutável (SHA-256 Hash Chain) com validade forense.
+
+🚀 Benefícios Diretos para a Operação
+
+• Prevenção de Vazamento Interno (Insider Threat): O CPF, número da carteira e CID-10 nunca trafegam na rede para perfis operacionais sem alçada.
+• Rastreabilidade e Não-Repúdio (Conformidade ANPD): Cada visualização ou decisão sobre um dado sensível gera um registro encadeado criptograficamente. Qualquer tentativa de adulteração direta no banco de dados quebra a cadeia e alerta o Encarregado de Dados (DPO).
+• Mitigação de Glosas e Risco ANS: Validação cruzada de procedimentos TUSS, controle visual em tempo real dos prazos da RN 259/566 e padronização de negativas baseadas na Tabela 38 da ANS (TISS).
+
+🏗️ Arquitetura e Engenharia de Software
+
+• Front-End (Vanilla ES6+ / Arquitetura Modular): Interface corporativa responsiva construída sem dependências pesadas, focada em performance, acessibilidade e separação estrita de responsabilidades (API Service, State Store, UI Components).
+• Back-End (Node.js + Express): API RESTful com controle de acesso baseado em papéis (RBAC), interceptadores de sanitização de payload (Data Masking Middleware) e motor de auditoria automática.
+• Banco de Dados & Integridade (SQLite / PostgreSQL + Crypto SHA-256): Modelagem relacional normalizada com bloqueio lógico de exclusão (Append-Only Logs) e encadeamento criptográfico estilo Ledger.

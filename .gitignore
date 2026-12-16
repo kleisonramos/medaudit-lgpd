@@ -14,3 +14,7 @@ Thumbs.db
 
 # Site de portfólio (possui repositório próprio)
 portfolio/
+
+# Pastas locais ignoradas no GitHub
+portfolio/
+documents/
